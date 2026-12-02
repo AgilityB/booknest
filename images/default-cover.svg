@@ -1,0 +1,27 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+
+    <rect width="200" height="300" rx="8" fill="#183D3B"></rect>
+
+    <rect x="12" y="12" width="176" height="276" rx="4" fill="none" stroke="#E5B567" stroke-width="1.5"></rect>
+
+    <g fill="none" stroke="#E5B567" stroke-width="3" stroke-linejoin="round">
+
+        <path d="M100 112 Q72 90 48 100
+                 V155 Q76 146 100 168
+                 Q124 146 152 155 V100
+                 Q128 90 100 112 Z"></path>
+
+        <path d="M100 112 V168"></path>
+
+    </g>
+
+    <text x="100" y="205" fill="#F8F6F1" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold">
+        BookNest
+    </text>
+
+    <text x="100" y="226" fill="#E5B567" text-anchor="middle" font-family="sans-serif" font-size="10">
+        Cover unavailable
+    </text>
+
+</svg>
