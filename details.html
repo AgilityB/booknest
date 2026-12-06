@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore detailed book information, author
+          biographies and manage your reading collection
+          with BookNest.">
+
+    <title>Book Details | BookNest</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="./styles/base.css">
+    <link rel="stylesheet" href="./styles/responsive.css">
+    <link rel="stylesheet" href="./styles/animations.css">
+
+    <!-- JavaScript -->
+    <script type="module" src="./scripts/details.js"></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="./index.html" class="brand">
+                <img src="./images/logo.svg" alt="" width="48" height="48">
+
+                <span class="brand-name">BookNest</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="primary-navigation">
+
+                <span aria-hidden="true">&#9776;</span>
+            </button>
+
+            <nav id="primary-navigation" class="primary-navigation" aria-label="Primary navigation">
+
+                <ul>
+                    <li>
+                        <a href="./index.html">Discover</a>
+                    </li>
+
+                    <li>
+                        <a href="./library.html">My Library</a>
+                    </li>
+
+                    <li>
+                        <a href="./dashboard.html">Dashboard</a>
+                    </li>
+                </ul>
+
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="container">
+
+        <a href="./index.html" class="back-link">
+            &larr; Back to Discover
+        </a>
+
+        <!-- Dynamic loading and error messages -->
+        <p id="details-status" role="status"></p>
+
+        <!-- Main book information -->
+        <section id="book-details" class="book-details" aria-labelledby="detail-title">
+
+            <div class="detail-cover-container">
+
+                <img id="detail-cover" class="detail-cover" src="./images/default-cover.svg" alt="Book cover"
+                    width="200" height="300">
+
+            </div>
+
+            <div class="detail-content">
+
+                <p id="detail-category" class="detail-category">
+                    Fiction
+                </p>
+
+                <h1 id="detail-title">
+                    Sample Book Title
+                </h1>
+
+                <p id="detail-author" class="detail-author">
+                    By Sample Author
+                </p>
+
+                <p id="detail-rating" class="detail-rating">
+                    Rating: 4.0 / 5
+                </p>
+
+                <dl class="detail-metadata">
+
+                    <div>
+                        <dt>Published</dt>
+                        <dd id="detail-published">2026</dd>
+                    </div>
+
+                    <div>
+                        <dt>Pages</dt>
+                        <dd id="detail-pages">320</dd>
+                    </div>
+
+                    <div>
+                        <dt>Language</dt>
+                        <dd id="detail-language">English</dd>
+                    </div>
+
+                    <div>
+                        <dt>Publisher</dt>
+                        <dd id="detail-publisher">
+                            Sample Press
+                        </dd>
+                    </div>
+
+                </dl>
+
+                <!-- Reading shelf controls -->
+                <div class="detail-actions">
+
+                    <label for="shelf-select">
+                        Reading shelf
+                    </label>
+
+                    <select id="shelf-select">
+                        <option value="want-to-read">
+                            Want to Read
+                        </option>
+
+                        <option value="currently-reading">
+                            Currently Reading
+                        </option>
+
+                        <option value="completed">
+                            Completed
+                        </option>
+                    </select>
+
+                    <button id="add-to-library" class="button" type="button" disabled>
+                        Add to Library
+                    </button>
+
+                    <button id="favorite-button" class="button button--secondary" type="button" aria-pressed="false"
+                        disabled>
+                        Add to Favorites
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Book description -->
+        <section class="detail-panel" aria-labelledby="description-heading">
+
+            <h2 id="description-heading">
+                About this book
+            </h2>
+
+            <p id="detail-description">
+                The book description will appear here
+                when the Google Books API is connected.
+            </p>
+
+        </section>
+
+        <!-- Author information -->
+        <section class="detail-panel" aria-labelledby="author-heading">
+
+            <h2 id="author-heading">
+                About the author
+            </h2>
+
+            <div id="author-information">
+
+                <h3 id="author-name">Sample Author</h3>
+
+                <p id="author-biography">
+                    Author information will be retrieved
+                    from the Open Library API.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Additional book metadata -->
+        <section class="detail-panel" aria-labelledby="information-heading">
+
+            <h2 id="information-heading">
+                Book information
+            </h2>
+
+            <dl class="additional-metadata">
+
+                <div>
+                    <dt>ISBN-10</dt>
+                    <dd id="detail-isbn10">Unavailable</dd>
+                </div>
+
+                <div>
+                    <dt>ISBN-13</dt>
+                    <dd id="detail-isbn13">Unavailable</dd>
+                </div>
+
+                <div>
+                    <dt>Edition</dt>
+                    <dd id="detail-edition">Unavailable</dd>
+                </div>
+
+                <div>
+                    <dt>Categories</dt>
+                    <dd id="detail-categories">Fiction</dd>
+                </div>
+
+            </dl>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+
+            <p>
+                &copy; <span id="current-year">2026</span>
+                BookNest
+            </p>
+
+            <p>Discover. Read. Grow.</p>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>

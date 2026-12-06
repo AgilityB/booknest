@@ -1,0 +1,149 @@
+/* Tablet and desktop layouts */
+@media screen and (min-width: 768px) {
+
+    .header-content {
+        flex-wrap: nowrap;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .primary-navigation {
+        display: block;
+        width: auto;
+    }
+
+    .primary-navigation ul {
+        flex-direction: row;
+        align-items: center;
+    }
+    
+    .hero {
+        padding: 4rem 2rem;
+    }
+
+    .search-section {
+        padding: var(--spacing-xl);
+    }
+
+    .search-controls {
+        flex-direction: row;
+    }
+
+    .results-toolbar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* Book Details page */
+    .book-details {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        align-items: start;
+        padding: var(--spacing-xl);
+    }
+
+    .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detail-cover {
+        max-width: 320px;
+    }
+
+    .detail-panel {
+        padding: var(--spacing-xl);
+    }
+
+    .additional-metadata>div {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        align-items: start;
+        gap: var(--spacing-md);
+    }
+
+    .additional-metadata dd {
+        margin: 0;
+    }
+
+    /* Reading Dashboard */
+
+    .goal-panel {
+        padding: var(--spacing-xl);
+    }
+
+    .goal-content {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+
+    .goal-progress-ring {
+        width: 220px;
+    }
+
+    #goal-percentage {
+        font-size: 2.5rem;
+    }
+
+    .goal-form-controls input {
+        max-width: 160px;
+    }
+
+    .dashboard-panel {
+        padding: var(--spacing-xl);
+    }
+
+    .activity-chart {
+        gap: var(--spacing-md);
+    }
+
+    .activity-track {
+        height: 200px;
+    }
+
+    .activity-month {
+        font-size: 0.875rem;
+    }
+
+    /* Library and Dashboard statistics */
+
+    .library-summary {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .stat-card {
+        padding: var(--spacing-lg);
+    }
+
+    .stat-value {
+        font-size: 2.5rem;
+    }
+
+    .library-toolbar {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+
+    .library-search {
+        max-width: 500px;
+    }
+
+    .empty-state {
+        padding: 4rem 2rem;
+    }
+}
+
+
+
+
+/* Large desktop layouts */
+@media screen and (min-width: 1024px) {
+
+    .hero {
+        padding: 5rem 3rem;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}

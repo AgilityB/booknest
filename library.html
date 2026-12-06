@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Manage your personal book collection, organize reading shelves and track your reading
+      progress with BookNest.">
+
+    <title>My Library | BookNest</title>
+
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./styles/base.css">
+    <link rel="stylesheet" href="./styles/responsive.css">
+    <link rel="stylesheet" href="./styles/animations.css">
+
+    <script type="module" src="./scripts/library.js"></script>
+</head>
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="./index.html" class="brand">
+                <img src="./images/logo.svg" alt="" width="48" height="48">
+
+                <span class="brand-name">BookNest</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="primary-navigation">
+                <span aria-hidden="true">&#9776;</span>
+            </button>
+
+            <nav id="primary-navigation" class="primary-navigation" aria-label="Primary navigation">
+
+                <ul>
+                    <li>
+                        <a href="./index.html">Discover</a>
+                    </li>
+
+                    <li>
+                        <a href="./library.html" aria-current="page">My Library</a>
+                    </li>
+
+                    <li>
+                        <a href="./dashboard.html">Dashboard</a>
+                    </li>
+                </ul>
+
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="container">
+
+        <!-- Page introduction -->
+        <section class="page-heading" aria-labelledby="library-heading">
+
+            <h1 id="library-heading">My Library</h1>
+
+            <p>
+                Organize your books and track your reading journey.
+            </p>
+
+        </section>
+
+        <!-- Library statistics -->
+        <section class="library-summary" aria-label="Library statistics">
+
+            <article class="stat-card">
+                <h2>Want to Read</h2>
+                <p id="want-to-read-count" class="stat-value">0</p>
+            </article>
+
+            <article class="stat-card">
+                <h2>Currently Reading</h2>
+                <p id="currently-reading-count" class="stat-value">1</p>
+            </article>
+
+            <article class="stat-card">
+                <h2>Completed</h2>
+                <p id="completed-count" class="stat-value">0</p>
+            </article>
+
+            <article class="stat-card">
+                <h2>Favorites</h2>
+                <p id="favorites-count" class="stat-value">0</p>
+            </article>
+
+        </section>
+
+        <!-- Personal collection -->
+        <section class="library-section" aria-labelledby="collection-heading">
+
+            <h2 id="collection-heading">My Collection</h2>
+
+            <!-- Shelf filters -->
+            <div id="library-filters" class="library-filters" role="group" aria-label="Filter reading collection">
+
+                <button type="button" class="category-button" data-shelf="all" aria-pressed="true">
+                    All Books
+                </button>
+
+                <button type="button" class="category-button" data-shelf="want-to-read" aria-pressed="false">
+                    Want to Read
+                </button>
+
+                <button type="button" class="category-button" data-shelf="currently-reading" aria-pressed="false">
+                    Currently Reading
+                </button>
+
+                <button type="button" class="category-button" data-shelf="completed" aria-pressed="false">
+                    Completed
+                </button>
+
+                <button type="button" class="category-button" data-shelf="favorites" aria-pressed="false">
+                    Favorites
+                </button>
+
+            </div>
+
+            <!-- Search and sorting -->
+            <div class="library-toolbar">
+
+                <div class="library-search">
+
+                    <label for="library-search">
+                        Search your library
+                    </label>
+
+                    <input type="search" id="library-search" placeholder="Search by title or author" disabled>
+
+                </div>
+
+                <div class="sort-control">
+
+                    <label for="library-sort">Sort by:</label>
+
+                    <select id="library-sort" disabled>
+                        <option value="recent">Recently Added</option>
+                        <option value="title">Title A–Z</option>
+                        <option value="author">Author A–Z</option>
+                        <option value="progress">Reading Progress</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <p id="library-results-count" role="status">
+                1 book in your collection
+            </p>
+
+            <!-- Library book grid -->
+            <div id="library-grid" class="book-grid">
+
+                <!-- Temporary sample book -->
+                <article class="book-card" id="sample-library-book">
+
+                    <img class="book-cover" src="./images/default-cover.svg" alt="Sample book cover" loading="lazy">
+
+                    <div class="book-card-content">
+
+                        <h3 class="book-title">
+                            Sample Book Title
+                        </h3>
+
+                        <p class="book-author">
+                            Sample Author
+                        </p>
+
+                        <p id="reading-status" class="reading-status">
+                            Currently Reading
+                        </p>
+
+                        <!-- Reading progress -->
+                        <div class="reading-progress">
+
+                            <div class="progress-info">
+                                <span>Reading progress</span>
+                                <span id="progress-percentage">60%</span>
+                            </div>
+
+                            <progress id="reading-progress-bar" class="progress-bar" value="60" max="100"
+                                aria-label="Reading progress">
+                                60%
+                            </progress>
+
+                            <p id="pages-summary" class="book-meta">
+                                180 of 300 pages
+                            </p>
+
+                        </div>
+
+                        <!-- Reading management form -->
+                        <form id="reading-progress-form" class="reading-progress-form">
+
+                            <label for="reading-shelf">
+                                Reading status
+                            </label>
+
+                            <select id="reading-shelf">
+
+                                <option value="want-to-read">
+                                    Want to Read
+                                </option>
+
+                                <option value="currently-reading" selected>
+                                    Currently Reading
+                                </option>
+
+                                <option value="completed">
+                                    Completed
+                                </option>
+
+                            </select>
+
+                            <label for="pages-read">
+                                Pages read
+                            </label>
+
+                            <input type="number" id="pages-read" min="0" max="300" step="1" value="180" required>
+
+                            <button type="submit" class="button">
+                                Save Reading Progress
+                            </button>
+
+                            <p id="progress-status" role="status"></p>
+
+                        </form>
+
+                        <div class="book-card-actions">
+
+                            <a href="./details.html?id=sample001" class="button button--secondary">
+                                View Details
+                            </a>
+
+                            <button type="button" class="button button--secondary" disabled>
+                                Favorite
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- Empty state -->
+            <div id="library-empty" class="empty-state" hidden>
+
+                <img src="./images/logo.svg" alt="" width="80" height="80">
+
+                <h3>No books on this shelf</h3>
+
+                <p>
+                    Discover your next great read and
+                    grow your personal book collection.
+                </p>
+
+                <a href="./index.html" class="button">
+                    Discover Books
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; <span id="current-year">2026</span> BookNest
+            </p>
+            <p>Discover. Read. Grow.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

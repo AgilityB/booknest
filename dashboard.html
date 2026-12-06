@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Track your reading progress, monitor annual
+          reading goals and explore your reading statistics
+          with BookNest.">
+
+    <title>Reading Dashboard | BookNest</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="./styles/base.css">
+    <link rel="stylesheet" href="./styles/responsive.css">
+    <link rel="stylesheet" href="./styles/animations.css">
+
+    <!-- JavaScript -->
+    <script type="module" src="./scripts/dashboard.js"></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="./index.html" class="brand">
+                <img src="./images/logo.svg" alt="" width="48" height="48">
+
+                <span class="brand-name">BookNest</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="primary-navigation">
+
+                <span aria-hidden="true">&#9776;</span>
+            </button>
+
+            <nav id="primary-navigation" class="primary-navigation" aria-label="Primary navigation">
+
+                <ul>
+                    <li>
+                        <a href="./index.html">Discover</a>
+                    </li>
+
+                    <li>
+                        <a href="./library.html">My Library</a>
+                    </li>
+
+                    <li>
+                        <a href="./dashboard.html" aria-current="page">
+                            Dashboard
+                        </a>
+                    </li>
+                </ul>
+
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="container">
+
+        <!-- Page introduction -->
+        <section class="page-heading" aria-labelledby="dashboard-heading">
+
+            <h1 id="dashboard-heading">
+                Reading Dashboard
+            </h1>
+
+            <p>
+                Track your progress, set goals and
+                celebrate your reading journey.
+            </p>
+
+        </section>
+
+        <!-- Reading statistics -->
+        <section class="library-summary" aria-label="Reading statistics">
+
+            <article class="stat-card">
+                <h2>Total Books</h2>
+                <p id="total-books" class="stat-value">0</p>
+            </article>
+
+            <article class="stat-card">
+                <h2>Books Completed</h2>
+                <p id="total-completed" class="stat-value">0</p>
+            </article>
+
+            <article class="stat-card">
+                <h2>Pages Read</h2>
+                <p id="total-pages" class="stat-value">0</p>
+            </article>
+
+            <article class="stat-card">
+                <h2>Currently Reading</h2>
+                <p id="total-reading" class="stat-value">0</p>
+            </article>
+
+        </section>
+
+        <!-- Annual reading goal -->
+        <section class="goal-panel" aria-labelledby="goal-heading">
+
+            <h2 id="goal-heading">
+                <span id="goal-year">2026</span>
+                Reading Goal
+            </h2>
+
+            <div class="goal-content">
+
+                <div class="goal-progress-ring" id="goal-progress-ring" role="progressbar"
+                    aria-label="Annual reading goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+
+                    <div class="goal-ring-inner">
+
+                        <span id="goal-percentage">
+                            0%
+                        </span>
+
+                        <span class="goal-ring-label">
+                            Complete
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="goal-information">
+
+                    <h3>
+                        <span id="goal-completed">0</span>
+                        of
+                        <span id="goal-target">20</span>
+                        books
+                    </h3>
+
+                    <p id="goal-remaining">
+                        20 books remaining
+                    </p>
+
+                    <form id="goal-form">
+
+                        <label for="goal-input">
+                            Annual book target
+                        </label>
+
+                        <div class="goal-form-controls">
+
+                            <input type="number" id="goal-input" min="1" max="1000" step="1" value="20" required>
+
+                            <button type="submit" class="button goal-button">
+                                Update Goal
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p id="goal-status" role="status"></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Reading activity -->
+        <section class="dashboard-panel" aria-labelledby="activity-heading">
+
+            <h2 id="activity-heading">
+                Reading Activity
+            </h2>
+
+            <p>Books completed by month this year.</p>
+
+            <div id="activity-chart" class="activity-chart">
+            </div>
+
+            <p id="activity-status" class="dashboard-note">
+                Your reading activity will appear here
+                as you complete books.
+            </p>
+
+        </section>
+
+        <!-- Recently completed books -->
+        <section class="dashboard-panel" aria-labelledby="recent-heading">
+
+            <h2 id="recent-heading">
+                Recently Completed
+            </h2>
+
+            <div id="recent-books" class="recent-books">
+            </div>
+
+            <div id="recent-empty" class="empty-state">
+
+                <img src="./images/logo.svg" alt="" width="80" height="80">
+
+                <h3>No completed books yet</h3>
+
+                <p>
+                    Books you finish will appear here.
+                    Every completed book is a new achievement.
+                </p>
+
+                <a href="./library.html" class="button">
+                    Visit My Library
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+
+            <p>
+                &copy; <span id="current-year">2026</span>
+                BookNest
+            </p>
+
+            <p>Discover. Read. Grow.</p>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>
