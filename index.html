@@ -123,146 +123,46 @@
         </div>
       </div>
 
-      <div id="book-grid" class="book-grid">
+      <!-- Loading indicator -->
+      <div id="loading-state" class="loading-state" role="status" hidden>
       
-        <!-- Temporary layout testing card -->
-        <article class="book-card">
+        <div class="loading-spinner" aria-hidden="true"></div>
       
-          <img class="book-cover" src="./images/default-cover.svg" alt="Sample book cover" loading="lazy">
+        <p>Finding your next great read...</p>
       
-          <div class="book-card-content">
+      </div>
       
-            <h3 class="book-title">
-              Sample Book Title
-            </h3>
+      <!-- Error state -->
+      <div id="error-state" class="error-state" hidden>
       
-            <p class="book-author">
-              Sample Author
-            </p>
+        <h3>Unable to load books</h3>
       
-            <p class="book-meta">
-              Fiction | 2026
-            </p>
+        <p id="error-message" role="alert">
+          Something went wrong. Please try again.
+        </p>
       
-            <div class="book-card-actions">
+        <button id="retry-button" type="button" class="button">
+          Try Again
+        </button>
       
-              <a href="./details.html?id=sample001" class="button">
-                View details
-              </a>
-
-              <button type="button" class="button button--secondary" disabled>
-                Favorite
-              </button>
+      </div>
       
-            </div>
+      <!-- Empty results state -->
+      <div id="empty-state" class="empty-state" hidden>
       
-          </div>
+        <img src="./images/logo.svg" alt="" width="80" height="80">
       
-        </article>
-    
-        <article class="book-card">
+        <h3>No books found</h3>
       
-          <img class="book-cover" src="./images/default-cover.svg" alt="Sample book cover" loading="lazy">
+        <p>
+          Try searching with a different title,
+          author or ISBN.
+        </p>
       
-          <div class="book-card-content">
+      </div>
       
-            <h3 class="book-title">
-              Sample Book Title
-            </h3>
-      
-            <p class="book-author">
-              Sample Author
-            </p>
-      
-            <p class="book-meta">
-              Fiction | 2026
-            </p>
-      
-            <div class="book-card-actions">
-      
-              <a href="./details.html?id=sample002" class="button">
-                View details
-              </a>
-      
-              <button type="button" class="button button--secondary" disabled>
-                Favorite
-              </button>
-      
-            </div>
-      
-          </div>
-      
-        </article>
-      
-
-        <article class="book-card">
-      
-          <img class="book-cover" src="./images/default-cover.svg" alt="Sample book cover" loading="lazy">
-      
-          <div class="book-card-content">
-      
-            <h3 class="book-title">
-              Sample Book Title
-            </h3>
-      
-            <p class="book-author">
-              Sample Author
-            </p>
-      
-            <p class="book-meta">
-              Fiction | 2026
-            </p>
-      
-            <div class="book-card-actions">
-      
-              <a href="./details.html?id=sample003" class="button">
-                View details
-              </a>
-      
-              <button type="button" class="button button--secondary" disabled>
-                Favorite
-              </button>
-      
-            </div>
-      
-          </div>
-      
-        </article>
-      
-        <article class="book-card">
-      
-          <img class="book-cover" src="./images/default-cover.svg" alt="Sample book cover" loading="lazy">
-      
-          <div class="book-card-content">
-      
-            <h3 class="book-title">
-              Sample Book Title
-            </h3>
-      
-            <p class="book-author">
-              Sample Author
-            </p>
-      
-            <p class="book-meta">
-              Fiction | 2026
-            </p>
-      
-            <div class="book-card-actions">
-              
-              <a href="./details.html?id=sample004" class="button">
-                View details
-              </a>
-      
-              <button type="button" class="button button--secondary" disabled>
-                Favorite
-              </button>
-      
-            </div>
-      
-          </div>
-      
-        </article>
-      
+      <!-- Dynamic book grid -->
+      <div id="book-grid" class="book-grid" aria-busy="false">
       </div>
 
       <div id="pagination" class="pagination"></div>

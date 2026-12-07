@@ -1149,3 +1149,119 @@ main {
     display: none !important;
 }
  
+/* =========================================
+   API Loading State
+========================================= */
+
+.loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    min-height: 250px;
+    padding: var(--spacing-xl);
+    text-align: center;
+}
+
+.loading-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--border-color);
+    border-top-color: var(--secondary-color);
+    border-radius: 50%;
+}
+
+.loading-state p {
+    color: var(--secondary-color);
+    font-weight: 500;
+    margin: 0;
+}
+
+
+/* =========================================
+   API Error State
+========================================= */
+
+.error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: 3rem 1rem;
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+.error-state h3 {
+    margin: 0;
+}
+
+.error-state p {
+    max-width: 500px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   Dynamic Book Card Improvements
+========================================= */
+
+.book-title {
+    overflow-wrap: anywhere;
+}
+
+.book-author,
+.book-meta {
+    overflow-wrap: anywhere;
+}
+
+.book-card-actions .button {
+    text-align: center;
+}
+
+/* =========================================
+   Dynamic Book Details
+========================================= */
+
+.detail-error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-sm);
+}
+
+#details-status {
+    font-size: 0.875rem;
+    color: var(--secondary-color);
+}
+
+#details-status:empty {
+    display: none;
+}
+
+#detail-description {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+}
+
+#author-name {
+    overflow-wrap: anywhere;
+}
+
+#preview-link {
+    text-align: center;
+}
+
+.detail-actions .button {
+    min-height: 44px;
+    text-align: center;
+}
+
+.detail-cover {
+    object-fit: contain;
+}
