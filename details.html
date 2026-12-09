@@ -72,203 +72,255 @@
     </header>
 
     <main id="main-content" class="container">
-    
+
         <a href="./index.html" class="back-link">
             &larr; Back to Discover
         </a>
-    
+
         <!-- Page status -->
         <p id="details-status" role="status"></p>
-    
+
         <!-- Loading state -->
         <div id="details-loading" class="loading-state" role="status" hidden>
-    
+
             <div class="loading-spinner" aria-hidden="true"></div>
-    
+
             <p>Loading book information...</p>
-    
+
         </div>
-    
+
         <!-- Error state -->
         <div id="details-error" class="error-state" hidden>
-    
+
             <h2>Unable to load book information</h2>
-    
+
             <p id="details-error-message" role="alert"></p>
-    
+
             <div class="detail-error-actions">
-    
+
                 <button id="details-retry" type="button" class="button">
                     Try Again
                 </button>
-    
+
                 <a href="./index.html" class="button button--secondary">
                     Discover Books
                 </a>
-    
+
             </div>
-    
+
         </div>
-    
+
         <!-- Dynamic book information -->
         <div id="details-content" hidden>
-    
+
             <section id="book-details" class="book-details" aria-labelledby="detail-title">
-    
+
                 <!-- Book cover -->
                 <div class="detail-cover-container">
-    
+
                     <img id="detail-cover" class="detail-cover" src="./images/default-cover.svg" alt="Book cover"
                         width="200" height="300">
-    
+
                 </div>
-    
+
                 <!-- Main book information -->
                 <div class="detail-content">
-    
+
                     <p id="detail-category" class="detail-category"></p>
-    
+
                     <h1 id="detail-title">Book Details</h1>
-    
+
                     <p id="detail-author" class="detail-author"></p>
-    
+
                     <p id="detail-rating" class="detail-rating"></p>
-    
+
                     <dl class="detail-metadata">
-    
+
                         <div>
                             <dt>Published</dt>
                             <dd id="detail-published"></dd>
                         </div>
-    
+
                         <div>
                             <dt>Pages</dt>
                             <dd id="detail-pages"></dd>
                         </div>
-    
+
                         <div>
                             <dt>Language</dt>
                             <dd id="detail-language"></dd>
                         </div>
-    
+
                         <div>
                             <dt>Publisher</dt>
                             <dd id="detail-publisher"></dd>
                         </div>
-    
+
                     </dl>
-    
+
                     <!-- Reading management controls -->
                     <div class="detail-actions">
-    
+
                         <label for="shelf-select">
                             Reading shelf
                         </label>
-    
+
                         <select id="shelf-select">
-    
+
                             <option value="want-to-read">
                                 Want to Read
                             </option>
-    
+
                             <option value="currently-reading">
                                 Currently Reading
                             </option>
-    
+
                             <option value="completed">
                                 Completed
                             </option>
-    
+
                         </select>
-    
+
                         <button id="add-to-library" type="button" class="button" disabled>
                             Add to Library
                         </button>
-    
+
                         <button id="favorite-button" type="button" class="button button--secondary" aria-pressed="false"
                             disabled>
                             Add to Favorites
                         </button>
-    
+
                         <a id="preview-link" class="button button--secondary" target="_blank" rel="noopener noreferrer"
                             hidden>
                             Preview Book
                         </a>
-    
+
                     </div>
-    
+
                 </div>
-    
+
             </section>
-    
+
             <!-- Book description -->
             <section class="detail-panel" aria-labelledby="description-heading">
-    
+
                 <h2 id="description-heading">
                     About this book
                 </h2>
-    
+
                 <p id="detail-description"></p>
-    
+
             </section>
-    
+
             <!-- Author information -->
             <section class="detail-panel" aria-labelledby="author-heading">
-    
+
                 <h2 id="author-heading">
                     About the author
                 </h2>
-    
-                <div id="author-information">
-    
-                    <h3 id="author-name"></h3>
-    
-                    <p id="author-biography">
-                        Author biography will be available
-                        after Open Library integration.
-                    </p>
-    
+
+                <p id="author-status" class="supplementary-status" role="status"></p>
+
+                <div id="author-information" class="author-information">
+
+                    <img id="author-photo" class="author-photo" alt="" width="120" height="160" loading="lazy" hidden>
+
+                    <div class="author-content">
+
+                        <h3 id="author-name"></h3>
+
+                        <p id="author-dates" class="author-dates" hidden></p>
+
+                        <p id="author-biography">
+                            Author biography is not available.
+                        </p>
+
+                        <a id="author-profile-link" class="author-profile-link" target="_blank"
+                            rel="noopener noreferrer" hidden>
+                            View author on Open Library
+                        </a>
+
+                    </div>
+
                 </div>
-    
+
             </section>
-    
+
+
             <!-- Additional book metadata -->
             <section class="detail-panel" aria-labelledby="information-heading">
-    
-                <h2 id="information-heading">
+
+
+                <h2 id="book-information-heading">
                     Book information
                 </h2>
-    
+
                 <dl class="additional-metadata">
-    
+
                     <div>
                         <dt>ISBN-10</dt>
-                        <dd id="detail-isbn10"></dd>
+                        <dd id="detail-isbn10">Not available</dd>
                     </div>
-    
+
                     <div>
                         <dt>ISBN-13</dt>
-                        <dd id="detail-isbn13"></dd>
+                        <dd id="detail-isbn13">Not available</dd>
                     </div>
-    
+
                     <div>
                         <dt>Edition</dt>
-                        <dd id="detail-edition">
+                        <dd id="detail-edition">Not available</dd>
+                    </div>
+
+                    <div>
+                        <dt>Physical format</dt>
+                        <dd id="detail-format">Not available</dd>
+                    </div>
+
+                    <div>
+                        <dt>First published</dt>
+                        <dd id="detail-first-published">
                             Not available
                         </dd>
                     </div>
-    
+
                     <div>
                         <dt>Categories</dt>
-                        <dd id="detail-categories"></dd>
+                        <dd id="detail-categories">
+                            Not available
+                        </dd>
                     </div>
-    
+
+                    <div>
+                        <dt>Open Library edition</dt>
+                        <dd>
+                            <span id="open-library-edition">
+                                Not available
+                            </span>
+
+                            <a id="open-library-edition-link" target="_blank" rel="noopener noreferrer" hidden>
+                                View edition
+                            </a>
+                        </dd>
+                    </div>
+
                 </dl>
-    
+
             </section>
-    
+
+            <div class="data-attribution">
+
+                <p id="data-sources">
+                    Book information provided by Google Books.
+                </p>
+
+                <p id="supplementary-status" role="status"></p>
+
+            </div>
+
+
         </div>
-    
+
     </main>
 
 

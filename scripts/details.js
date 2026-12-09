@@ -1,3 +1,4 @@
+import { enrichBook } from "./book-enrichment.js";
 
 import { initializeUI } from "./ui.js";
 
@@ -197,18 +198,49 @@ function renderPreviewLink(previewLink) {
 
 function renderBookCover(book) {
 
-    const cover = document.querySelector("#detail-cover");
+    const cover = document.querySelector(
+        "#detail-cover"
+    );
+
+    const coverOptions = [...new Set([
+
+        book.cover,
+
+        book.alternativeCover,
+
+        defaultCover
+
+    ].filter(Boolean))];
+
+    // Always use the local placeholder last
+
+    const fallbackOptions = coverOptions.filter(
+        url => url !== defaultCover
+    );
+
+    fallbackOptions.push(defaultCover);
+
+    let currentIndex = 0;
+
+    cover.alt = `Cover of ${book.title}`;
 
     cover.onerror = () => {
 
-        cover.onerror = null;
-        cover.src = defaultCover;
+        currentIndex++;
+
+        if (currentIndex < fallbackOptions.length) {
+
+            cover.src = fallbackOptions[currentIndex];
+
+        } else {
+
+            cover.onerror = null;
+
+        }
 
     };
 
-    cover.src = book.cover || defaultCover;
-
-    cover.alt = `Cover of ${book.title}`;
+    cover.src = fallbackOptions[currentIndex];
 
 }
 
@@ -291,6 +323,14 @@ function renderBookDetails(book) {
         "#favorite-button"
     ).dataset.bookId = book.id;
 
+    // Render supplementary information
+
+    renderAuthorInformation(book);
+
+    renderEditionInformation(book);
+
+    renderDataSources(book);
+
 }
 
 // =========================================
@@ -353,6 +393,8 @@ async function loadBookDetails() {
 
         setViewState("success");
 
+        await loadSupplementaryDetails(book);
+
     } catch (error) {
 
         errorMessage.textContent =
@@ -382,6 +424,229 @@ retryButton.addEventListener(
     "click",
     loadBookDetails
 );
+
+// =========================================
+// Render supplementary author information
+// =========================================
+
+function renderAuthorInformation(book) {
+
+    const author = book.authorDetails;
+
+    const photo = document.querySelector(
+        "#author-photo"
+    );
+
+    const dates = document.querySelector(
+        "#author-dates"
+    );
+
+    const profileLink = document.querySelector(
+        "#author-profile-link"
+    );
+
+    photo.hidden = true;
+    photo.onerror = null;
+    photo.onload = null;
+    photo.removeAttribute("src");
+
+    dates.hidden = true;
+
+    profileLink.hidden = true;
+    profileLink.removeAttribute("href");
+
+    setText(
+        "#author-name",
+        author?.name ?? book.authors.join(", ")
+    );
+
+    setText(
+        "#author-biography",
+        author?.biography ||
+        "Author biography is not available."
+    );
+
+    if (!author) {
+
+        return;
+
+    }
+
+    const dateInformation = [
+
+        author.birthDate
+            ? `Born: ${author.birthDate}`
+            : null,
+
+        author.deathDate
+            ? `Died: ${author.deathDate}`
+            : null
+
+    ].filter(Boolean);
+
+    if (dateInformation.length > 0) {
+
+        dates.textContent =
+            dateInformation.join(" | ");
+
+        dates.hidden = false;
+
+    }
+
+    if (author.photo) {
+
+        photo.alt = `Portrait of ${author.name}`;
+
+        photo.onload = () => {
+
+            photo.hidden = false;
+
+        };
+
+        photo.onerror = () => {
+
+            photo.hidden = true;
+
+        };
+
+        photo.src = author.photo;
+
+    }
+
+    if (/^OL\d+A$/.test(author.id)) {
+
+        profileLink.href =
+            `https://openlibrary.org/authors/${author.id}`;
+
+        profileLink.hidden = false;
+
+    }
+
+}
+
+// =========================================
+// Load supplementary Open Library data
+// =========================================
+
+async function loadSupplementaryDetails(book) {
+
+    setText(
+        "#author-status",
+        "Retrieving supplementary author information..."
+    );
+
+    setText(
+        "#supplementary-status",
+        "Checking Open Library for additional information..."
+    );
+
+    try {
+
+        const enrichedBook = await enrichBook(book);
+
+        if (!enrichedBook) {
+
+            throw new Error(
+                "Supplementary information is unavailable."
+            );
+
+        }
+
+        renderBookDetails(enrichedBook);
+
+        const hasOpenLibrary =
+            enrichedBook.sources.includes(
+                "open-library"
+            );
+
+        setText(
+            "#supplementary-status",
+            hasOpenLibrary
+                ? "Supplementary information loaded."
+                : "No matching supplementary information is available."
+        );
+
+    } catch {
+
+        setText(
+            "#supplementary-status",
+            "Supplementary information is currently unavailable."
+        );
+
+    } finally {
+
+        setText("#author-status", "");
+
+    }
+
+}
+
+// =========================================
+// Render supplementary edition information
+// =========================================
+
+function renderEditionInformation(book) {
+
+    setText(
+        "#detail-edition",
+        book.editionName ?? "Not available"
+    );
+
+    setText(
+        "#detail-format",
+        book.physicalFormat ?? "Not available"
+    );
+
+    setText(
+        "#detail-first-published",
+        book.firstPublished ?? "Not available"
+    );
+
+    const editionLink = document.querySelector(
+        "#open-library-edition-link"
+    );
+
+    editionLink.hidden = true;
+    editionLink.removeAttribute("href");
+
+    setText(
+        "#open-library-edition",
+        "Not available"
+    );
+
+    if (/^OL\d+M$/.test(book.openLibraryEditionId)) {
+
+        setText(
+            "#open-library-edition",
+            book.openLibraryEditionId
+        );
+
+        editionLink.href =
+            `https://openlibrary.org/books/${book.openLibraryEditionId}`;
+
+        editionLink.hidden = false;
+
+    }
+
+}
+
+// =========================================
+// Render data source attribution
+// =========================================
+
+function renderDataSources(book) {
+
+    const hasOpenLibrary =
+        book.sources?.includes("open-library");
+
+    setText(
+        "#data-sources",
+        hasOpenLibrary
+            ? "Book information provided by Google Books and Open Library."
+            : "Book information provided by Google Books."
+    );
+
+}
 
 // Initial page loading
 

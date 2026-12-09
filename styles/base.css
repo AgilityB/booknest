@@ -1265,3 +1265,91 @@ main {
 .detail-cover {
     object-fit: contain;
 }
+
+/* =========================================
+   Supplementary author information
+========================================= */
+
+.author-information {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-lg);
+}
+
+.author-photo {
+    width: 120px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    border-radius: var(--border-radius);
+    background-color: var(--background-color);
+}
+
+.author-content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.author-content h3 {
+    margin-top: 0;
+    margin-bottom: var(--spacing-sm);
+}
+
+.author-dates {
+    color: var(--secondary-color);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+#author-biography {
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.author-profile-link {
+    display: inline-block;
+    margin-top: var(--spacing-sm);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* =========================================
+   Supplementary loading and attribution
+========================================= */
+
+.supplementary-status {
+    font-size: 0.875rem;
+    color: var(--secondary-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.supplementary-status:empty {
+    display: none;
+}
+
+.data-attribution {
+    padding: var(--spacing-md);
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--secondary-color);
+}
+
+.data-attribution p {
+    margin: var(--spacing-xs) 0;
+}
+
+#supplementary-status:empty {
+    display: none;
+}
+
+#open-library-edition-link {
+    display: inline-block;
+    margin-inline-start: var(--spacing-sm);
+    font-size: 0.875rem;
+    font-weight: 500;
+}

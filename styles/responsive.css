@@ -132,6 +132,19 @@
         padding: 4rem 2rem;
     }
 }
+.author-information {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.author-photo {
+    flex-shrink: 0;
+    width: 150px;
+}
+
+.author-content {
+    flex: 1;
+}
 
 
 
