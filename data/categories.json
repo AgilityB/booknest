@@ -1,0 +1,62 @@
+[
+    {
+        "id": "fiction",
+        "name": "Fiction",
+        "query": "subject:fiction"
+    },
+    {
+        "id": "science",
+        "name": "Science",
+        "query": "subject:science"
+    },
+    {
+        "id": "technology",
+        "name": "Technology",
+        "query": "subject:technology"
+    },
+    {
+        "id": "history",
+        "name": "History",
+        "query": "subject:history"
+    },
+    {
+        "id": "biography",
+        "name": "Biography",
+        "query": "subject:biography"
+    },
+    {
+        "id": "business",
+        "name": "Business",
+        "query": "subject:business"
+    },
+    {
+        "id": "education",
+        "name": "Education",
+        "query": "subject:education"
+    },
+    {
+        "id": "fantasy",
+        "name": "Fantasy",
+        "query": "subject:fantasy"
+    },
+    {
+        "id": "mystery",
+        "name": "Mystery",
+        "query": "subject:mystery"
+    },
+    {
+        "id": "self-help",
+        "name": "Self-Help",
+        "query": "subject:self-help"
+    },
+    {
+        "id": "african-literature",
+        "name": "African Literature",
+        "query": "subject:\"African literature\""
+    },
+    {
+        "id": "childrens-books",
+        "name": "Children's Books",
+        "query": "subject:\"juvenile fiction\""
+    }
+]

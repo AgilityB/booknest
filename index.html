@@ -85,26 +85,79 @@
 
       <form id="search-form" role="search">
 
-        <label for="search-input">
-          Search by title, author or ISBN
-        </label>
+        <div class="search-fields">
 
-        <div class="search-controls">
-          <input type="search" id="search-input" name="query" placeholder="Enter a title, author or ISBN" required>
+          <div class="search-mode-control">
 
-          <button type="submit" class="button">
-            Search
-          </button>
+            <label for="search-mode">
+              Search by
+            </label>
+
+            <select id="search-mode" name="search-mode">
+
+              <option value="all">
+                All fields
+              </option>
+
+              <option value="title">
+                Book title
+              </option>
+
+              <option value="author">
+                Author
+              </option>
+
+              <option value="isbn">
+                ISBN
+              </option>
+
+            </select>
+
+          </div>
+
+          <div class="search-query-control">
+
+            <label for="search-input" id="search-label">
+              Search books
+            </label>
+
+            <div class="search-controls">
+
+              <input type="search" id="search-input" name="query" placeholder="Enter a title, author or ISBN"
+                aria-describedby="search-hint search-validation" required>
+
+              <button type="submit" class="button">
+                Search
+              </button>
+
+            </div>
+
+          </div>
+
         </div>
 
+        <p id="search-hint" class="search-hint">
+          Search across all available book information.
+        </p>
+
+        <p id="search-validation" class="search-validation" role="alert" hidden></p>
+
       </form>
+
     </section>
+
 
     <section class="discovery-section" aria-labelledby="discovery-heading">
 
       <h2 id="discovery-heading">Explore books</h2>
 
-      <div id="category-filters"></div>
+      <div id="category-filters" class="category-filters" role="group" aria-label="Explore books by category">
+      </div>
+
+      <p id="discovery-context" class="discovery-context">
+        Exploring Fiction
+      </p>
+
 
       <div class="results-toolbar">
         <p id="results-count" role="status">
@@ -125,47 +178,48 @@
 
       <!-- Loading indicator -->
       <div id="loading-state" class="loading-state" role="status" hidden>
-      
+
         <div class="loading-spinner" aria-hidden="true"></div>
-      
+
         <p>Finding your next great read...</p>
-      
+
       </div>
-      
+
       <!-- Error state -->
       <div id="error-state" class="error-state" hidden>
-      
+
         <h3>Unable to load books</h3>
-      
+
         <p id="error-message" role="alert">
           Something went wrong. Please try again.
         </p>
-      
+
         <button id="retry-button" type="button" class="button">
           Try Again
         </button>
-      
+
       </div>
-      
+
       <!-- Empty results state -->
       <div id="empty-state" class="empty-state" hidden>
-      
+
         <img src="./images/logo.svg" alt="" width="80" height="80">
-      
+
         <h3>No books found</h3>
-      
+
         <p>
           Try searching with a different title,
           author or ISBN.
         </p>
-      
+
       </div>
-      
+
       <!-- Dynamic book grid -->
       <div id="book-grid" class="book-grid" aria-busy="false">
       </div>
 
-      <div id="pagination" class="pagination"></div>
+      <div id="pagination" class="pagination" role="group" aria-label="Search results pagination">
+      </div>
 
     </section>
 

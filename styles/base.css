@@ -1353,3 +1353,101 @@ main {
     font-size: 0.875rem;
     font-weight: 500;
 }
+
+/* =========================================
+   Advanced search interface
+========================================= */
+
+.search-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-md);
+}
+
+.search-mode-control,
+.search-query-control {
+    min-width: 0;
+}
+
+.search-mode-control select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.search-mode-control select:focus {
+    border-color: var(--secondary-color);
+}
+
+.search-query-control .search-controls input {
+    min-height: 48px;
+}
+
+.search-hint {
+    margin-top: var(--spacing-sm);
+    margin-bottom: 0;
+    font-size: 0.875rem;
+    color: var(--secondary-color);
+}
+
+.search-validation {
+    margin-top: var(--spacing-sm);
+    margin-bottom: 0;
+    padding: 0.75rem 1rem;
+    border: 1px solid #B42318;
+    border-radius: var(--border-radius);
+    background-color: #FFF1F0;
+    color: #B42318;
+    font-size: 0.875rem;
+}
+
+#search-input[aria-invalid="true"] {
+    border-color: #B42318;
+}
+/* =========================================
+   Dynamic subject discovery
+========================================= */
+
+.discovery-context {
+    margin-top: 0;
+    margin-bottom: var(--spacing-md);
+    color: var(--primary-color);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.category-button {
+    min-height: 44px;
+}
+
+.category-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.category-button:focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 3px;
+}
+/* Search results pagination */
+
+.pagination-info {
+    padding: var(--spacing-sm);
+    color: var(--secondary-color);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.pagination-button {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+}
+
+.pagination:empty {
+    display: none;
+}

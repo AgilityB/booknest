@@ -1,104 +1,162 @@
-# booknest
-BookNest - A responsive book discovery and reading tracker web application developed for WDD 330 using HTML, CSS, vanilla JavaScript, and external APIs.
+# BookNest — Book Discovery & Reading Tracker
 
-## Google Books API Integration
+**Discover. Read. Grow.**
 
-BookNest integrates the Google Books API to retrieve and display real book information.
+BookNest is a responsive book discovery and personal reading tracker application designed to help readers discover books, organize their reading lists and monitor their reading progress.
 
-### Implemented Features
+The project is developed as part of the WDD330 course at BYU-Idaho, using modern JavaScript development practices.
 
-- Asynchronous book retrieval using the Fetch API.
-- Book searches by title, author, ISBN and subject using Google Books query syntax.
-- Dynamic book card generation.
-- Individual book retrieval using unique volume identifiers.
-- Centralized book data normalization.
-- Missing metadata and book cover fallback handling.
-- Loading, error and empty result states.
-- Network error recovery and retry functionality.
-- Dynamic book details and browser page titles.
-- Language code formatting.
-- Plain-text rendering of HTML-formatted descriptions.
-- External book preview links.
-- Reusable author validation function.
+## Features
+
+- **Book Discovery:** Explore books by title, author, ISBN and subject.
+- **Advanced Search:** Search and filter book results.
+- **Book Details:** View book descriptions, publication information and author details.
+- **Author Information:** Access supplementary author biographies and information.
+- **Favorites:** Save books to a personal favorites list.
+- **Reading Shelves:** Organize books into Want to Read, Currently Reading and Completed.
+- **Reading Progress:** Track pages read and reading completion.
+- **Reading Goals:** Set annual reading targets.
+- **Dashboard:** View reading statistics and progress.
+- **Responsive Design:** Use the application across desktop, tablet and mobile devices.
+
+## Technologies
+
+- HTML5
+- CSS3
+- JavaScript (ES Modules)
+- Vite
+- Google Books API
+- Open Library API
+- LocalStorage
+- ESLint
+- Git and GitHub
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/AgilityB/booknest.git
+```
+
+Navigate into the project directory:
+
+```bash
+cd booknest
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
 
 ### Environment Configuration
 
-Create a `.env.local` file in the project root using `.env.example` as a template.
+Create a `.env.local` file in the project root and add your Google Books API key:
 
-```dotenv
-VITE_GOOGLE_BOOKS_API_KEY=your_api_key_here
+```env
+VITE_GOOGLE_BOOKS_API_KEY=your_api_key
 ```
 
-Enable the Google Books API in Google Cloud Console and configure appropriate API and website restrictions.
+See `.env.example` for the expected configuration.
 
-The `.env.local` file must not be committed to version control. Vite exposes client-side environment variables in the production bundle, so API key restrictions are necessary.
+Open Library provides supplementary book information and does not require an API key for the endpoints used by this project.
 
-### API Documentation
+### Run the Development Server
 
-https://developers.google.com/books/docs/v1/using
+```bash
+npm run dev
+```
 
-### Development Status
+### Run ESLint
 
-Google Books API integration and dynamic book rendering have been implemented. Open Library integration, advanced search filtering, sorting, pagination and persistent reading management are scheduled for subsequent development tasks.
+```bash
+npm run lint
+```
 
-## Open Library API Integration
+### Build for Production
 
-BookNest integrates the Open Library API as a supplementary data source alongside Google Books.
+```bash
+npm run build
+```
 
-Google Books provides the primary book discovery and metadata services, while Open Library enriches individual book records with additional bibliographic and author information.
+### Preview Production Build
 
-### Supplementary Features
+```bash
+npm run preview
+```
 
-- ISBN-based edition lookup
-- Literary work information
-- Author biographies
-- Author photographs
-- Author birth and death dates
-- Edition names and physical formats
-- Original publication dates
-- Alternative book covers
-- External author and edition reference links
+## Project Structure
 
-### API Reliability and Request Management
+```text
+booknest/
+├── data/
+│   └── categories.json
+├── images/
+│   ├── logo.svg
+│   ├── favicon.svg
+│   └── default-cover.svg
+├── scripts/
+│   ├── google-books.js
+│   ├── open-library.js
+│   ├── book-model.js
+│   ├── book-enrichment.js
+│   ├── search-utils.js
+│   ├── categories.js
+│   ├── storage.js
+│   ├── discover.js
+│   ├── details.js
+│   ├── library.js
+│   ├── dashboard.js
+│   └── ui.js
+├── styles/
+│   ├── base.css
+│   ├── responsive.css
+│   └── animations.css
+├── index.html
+├── details.html
+├── library.html
+├── dashboard.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
 
-The Open Library integration implements:
+## APIs and Data Sources
 
-- Centralized asynchronous API requests
-- In-memory response caching with a 30-minute expiration period
-- Duplicate pending request prevention
-- Sequential request scheduling
-- A minimum 1.1-second interval between scheduled metadata request starts
-- Network request timeouts
-- HTTP error handling
-- ISBN and author matching validation
-- Graceful degradation when supplementary information is unavailable
+**Google Books API:** Primary source for book searches, descriptions, publication details and ratings.
 
-### Data Enrichment Architecture
+**Open Library API:** Supplementary source for book editions, author biographies, photographs and alternative book covers.
 
-The integration is organized into reusable JavaScript modules:
+## Design Identity
 
-| Module | Responsibility |
-|---|---|
-| `google-books.js` | Primary book discovery and retrieval |
-| `open-library.js` | Supplementary API requests and request management |
-| `book-model.js` | Data normalization and merging |
-| `book-enrichment.js` | Record matching and API coordination |
-| `details.js` | Dynamic Book Details interface |
+- Primary: `#183D3B`
+- Secondary: `#34766F`
+- Accent: `#E5B567`
+- Background: `#F8F6F1`
+- Text: `#263238`
 
-Google Books information is displayed before supplementary Open Library requests finish. This progressive loading approach ensures that users can access primary book information without waiting for both services.
+Typography: Poppins for headings and Inter for body text.
 
-### Book Cover Fallback
+## Project Repository
 
-BookNest attempts to display book covers in the following order on the Book Details page:
+[BookNest on GitHub](https://github.com/AgilityB/booknest)
 
-1. Google Books cover
-2. Open Library alternative cover
-3. Local BookNest placeholder image
+## Acknowledgements
 
-### API Documentation
+- Google Books API
+- Open Library
+- BYU-Idaho WDD330 course resources
 
-- Google Books API: https://developers.google.com/books
-- Open Library API: https://openlibrary.org/developers/api
-- Open Library Covers API: https://openlibrary.org/dev/docs/api/covers
+---
 
-Open Library does not require an API key for the public endpoints used by BookNest.
+**BookNest — Discover. Read. Grow.**

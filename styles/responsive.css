@@ -18,7 +18,7 @@
         flex-direction: row;
         align-items: center;
     }
-    
+
     .hero {
         padding: 4rem 2rem;
     }
@@ -45,7 +45,7 @@
     }
 
     .book-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .detail-cover {
@@ -131,19 +131,25 @@
     .empty-state {
         padding: 4rem 2rem;
     }
-}
-.author-information {
-    flex-direction: row;
-    align-items: flex-start;
-}
 
-.author-photo {
-    flex-shrink: 0;
-    width: 150px;
-}
+    .author-information {
+        flex-direction: row;
+        align-items: flex-start;
+    }
 
-.author-content {
-    flex: 1;
+    .author-photo {
+        flex-shrink: 0;
+        width: 150px;
+    }
+
+    .author-content {
+        flex: 1;
+    }
+
+    .search-fields {
+        grid-template-columns: 180px minmax(0, 1fr);
+        align-items: end;
+    }
 }
 
 
